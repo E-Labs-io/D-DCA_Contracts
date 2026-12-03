@@ -224,7 +224,7 @@ abstract contract DCAAccountLogic is Swap, OnlyExecutor, IDCAAccount {
         if (txSuccess) {
             (amount, success) = abi.decode(returnData, (uint256, bool));
 
-            _reinvestLiquidityTokenBalance[strategyId_] -= amount_;
+            _reinvestLiquidityTokenBalance[strategyId_] -= amount;
             _targetBalances[
                 _strategies[strategyId_].targetToken.tokenAddress
             ] += amount;
